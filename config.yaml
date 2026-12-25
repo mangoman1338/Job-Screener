@@ -337,23 +337,23 @@ sources:
   ats_boards:                       # slug = last part of the careers URL
     greenhouse: []                  # e.g. "examplecompany" -> boards-api.greenhouse.io/v1/boards/examplecompany/jobs
     lever: []                       # e.g. "examplecompany" -> api.lever.co/v0/postings/examplecompany
-    personio: ["neos", "xdi-experience-design-institut-gmbh"]                    # e.g. "examplecompany" -> examplecompany.jobs.personio.de/xml
+    personio: ["neos", "xdi-experience-design-institut-gmbh"]   # e.g. "examplecompany" -> examplecompany.jobs.personio.de/xml
   extra_career_urls: []             # company career pages without an ATS feed (JSON-LD, then LLM fallback)
-  arbeitsagentur:
-  enabled: true
-  searches: ["E-Learning", "Instructional Designer", "Learning Experience Designer", "Lerndesigner",
-             "Digital Learning", "Mediendidaktik", "Medienpaedagogik", "Educational Technology",
-             "Game-based Learning", "Learning and Development"]
-    where: ""
-    radius_km:
-    published_within_days: 30
-    size: 50
+  arbeitsagentur:                   # Germany-wide keyword search (Bundesagentur fuer Arbeit)
+    enabled: true
+    searches: ["E-Learning", "Instructional Designer", "Learning Experience Designer", "Lerndesigner",
+               "Digital Learning", "Mediendidaktik", "Medienpaedagogik", "Educational Technology",
+               "Game-based Learning", "Learning and Development"]
+    where: ""                       # empty = all of Germany; or e.g. "Hamburg"
+    radius_km:                      # only used together with "where"
+    published_within_days: 30       # 0-100
+    size: 50                        # results per search
     exclude_temp_agencies: true
-    max_details_per_run: 60
+    max_details_per_run: 60         # detail requests per run (rate-limited, ~4 s each)
 
 llm:                                # optional: only used for pages without JSON-LD
   provider: "gemini"
-  model:  "gemini-3.5-flash-lite"                         # put a free-tier model name from Google AI Studio here
+  model: "gemini-3.5-flash-lite"    # put a free-tier model name from Google AI Studio here
   api_key_env: "GEMINI_API_KEY"
 
 # ---------------------------------------------------------------
