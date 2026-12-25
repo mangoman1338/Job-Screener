@@ -335,9 +335,9 @@ limits:
 
 sources:
   ats_boards:                       # slug = last part of the careers URL
-    greenhouse: []                  # e.g. "examplecompany" -> boards-api.greenhouse.io/v1/boards/examplecompany/jobs
+    greenhouse: ["coursera"]                  # e.g. "examplecompany" -> boards-api.greenhouse.io/v1/boards/examplecompany/jobs
     lever: []                       # e.g. "examplecompany" -> api.lever.co/v0/postings/examplecompany
-    personio: []                    # e.g. "examplecompany" -> examplecompany.jobs.personio.de/xml
+    personio: ["nexis", "neos", "xdi-experience-design-institut-gmbh"]                    # e.g. "examplecompany" -> examplecompany.jobs.personio.de/xml
   extra_career_urls: []             # company career pages without an ATS feed (JSON-LD, then LLM fallback)
 
 llm:                                # optional: only used for pages without JSON-LD
