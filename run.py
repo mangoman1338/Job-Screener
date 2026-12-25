@@ -4,7 +4,7 @@ Usage: python run.py [--config config.yaml] [--db jobs.db] [--digest] [--baselin
   --digest   : also send one digest of the remaining pending postings"""
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import scorer as S, db as DB, sources_ats as ATS, sources_generic as GEN, notify as N
+import scorer as S, db as DB, sources_ats as ATS, sources_generic as GEN, sources_arbeitsagentur as AA, notify as N
 from http_client import Http
 
 def collect(cfg, http, con, call_llm=None):
@@ -20,6 +20,9 @@ def collect(cfg, http, con, call_llm=None):
     for url in src.get("extra_career_urls", []):
         try: postings += GEN.scrape(http, con, cfg, url, call_llm, stats=stats)
         except Exception as e: errors.append(f"web:{url}: {e}")
+    if src.get("arbeitsagentur", {}).get("enabled"):
+        p, e, st = AA.fetch(http, con, cfg)
+        postings += p; errors += e; stats["arbeitsagentur"] = st
     return postings, errors, stats
 
 def process(con, cfg, postings):

@@ -41,13 +41,13 @@ class Http:
             self.robots[origin] = rp
         return self.robots[origin].can_fetch(self.ua, url)
 
-    def get(self, url, check_robots=False):
+    def get(self, url, check_robots=False, headers=None):
         if check_robots and self.respect_robots and not self.allowed(url):
             raise HttpError(f"blocked by robots.txt: {url}")
         host = urllib.parse.urlparse(url).netloc
         for attempt in range(3):
             self._wait(host)
-            r = self.s.get(url, timeout=self.timeout)
+            r = self.s.get(url, timeout=self.timeout, headers=headers)
             if r.status_code == 429:
                 time.sleep(5 * (attempt + 1)); continue
             if r.status_code >= 400:
