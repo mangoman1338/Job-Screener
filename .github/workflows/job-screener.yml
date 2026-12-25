@@ -59,12 +59,14 @@ jobs:
         if: always()
         run: |
           cd state
-          [ -d .git ] || { git init -q -b state; git remote add origin "https://github.com/${{ github.repository }}.git"; }
-          git config user.name "job-screener"; git config user.email "actions@users.noreply.github.com"
+          rm -rf .git
+          git init -q -b state
+          git config user.name "job-screener"
+          git config user.email "actions@users.noreply.github.com"
           git add jobs.db
-          git commit -q --amend --allow-empty -m "state" || git commit -q --allow-empty -m "state"
+          git commit -q -m "state"
           AUTH=$(printf "x-access-token:%s" "${{ github.token }}" | base64 -w0)
-          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push -q -f origin state
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push -q -f "https://github.com/${{ github.repository }}.git" state
 
       - name: Keep schedule enabled
         if: always()
