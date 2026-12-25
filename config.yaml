@@ -339,6 +339,17 @@ sources:
     lever: []                       # e.g. "examplecompany" -> api.lever.co/v0/postings/examplecompany
     personio: ["neos", "xdi-experience-design-institut-gmbh"]                    # e.g. "examplecompany" -> examplecompany.jobs.personio.de/xml
   extra_career_urls: []             # company career pages without an ATS feed (JSON-LD, then LLM fallback)
+  arbeitsagentur:
+  enabled: true
+  searches: ["E-Learning", "Instructional Designer", "Learning Experience Designer", "Lerndesigner",
+             "Digital Learning", "Mediendidaktik", "Medienpaedagogik", "Educational Technology",
+             "Game-based Learning", "Learning and Development"]
+    where: ""
+    radius_km:
+    published_within_days: 30
+    size: 50
+    exclude_temp_agencies: true
+    max_details_per_run: 60
 
 llm:                                # optional: only used for pages without JSON-LD
   provider: "gemini"
