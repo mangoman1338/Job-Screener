@@ -1,0 +1,355 @@
+# job-screener config  (v0.6)
+# Audience: international graduates (e.g. Educational Technology, UdS Saarbrücken),
+# limited German, looking for E-learning / educational game jobs based in Germany.
+# Score = sum of points from the sections below. Higher = better.
+# Matching is case-insensitive. "regex:" entries are regular expressions.
+
+profile:
+  name: "EdTech grads, limited German"
+  priorities: ["not native-level German", "relevant degree is an edge", "remote or hybrid", "based in Germany"]
+  willing_to_relocate: true
+
+# ---------------------------------------------------------------
+# 1. TOPIC GATE: posting must match at least one topic keyword
+# ---------------------------------------------------------------
+topic_gate:
+  min_topic_hits: 1
+  keywords:
+    - "e-learning"
+    - "elearning"
+    - "digital learning"
+    - "instructional design"
+    - "learning design"
+    - "educational technology"
+    - "edtech"
+    - "learning experience"
+    - "learning technologist"
+    - "curriculum development"
+    - "online course"
+    - "LMS"
+    - "learning management system"
+    - "Moodle"
+    - "Articulate"
+    - "Storyline"
+    - "Rise 360"
+    - "Mediendidaktik"
+    - "Medienpädagogik"
+    - "Medienpädagoge"
+    - "Medienpädagogin"
+    - "digitale Lehre"
+    - "Lerndesign"
+    - "Bildungstechnologie"
+    - "game-based learning"
+    - "serious game"
+    - "serious games"
+    - "learning game"
+    - "learning games"
+    - "educational game"
+    - "educational games"
+    - "gamification"
+    - "game design"
+    - "spielbasiertes Lernen"
+    - "Lernspiel"
+    - "Lernspiele"
+
+# ---------------------------------------------------------------
+# 2. INTEREST TRACKS (tags + bonus; shown in alerts so each friend
+#    can filter for their own interest)
+# ---------------------------------------------------------------
+interest_tracks:
+  games:
+    tag: "GAMES"
+    points: 15
+    match: ["game-based learning", "serious game", "serious games", "learning game",
+            "learning games", "educational game", "educational games", "gamification",
+            "game design", "game designer", "game developer", "narrative design",
+            "level design", "Unity", "Unreal", "spielbasiertes Lernen", "Lernspiel",
+            "Lernspiele", "Gamification", "Spieldesign", "Game-Based"]
+  core_elearning:
+    tag: "ELEARNING"
+    points: 0
+    match: ["e-learning", "instructional design", "learning design", "LMS", "Moodle"]
+  media_pedagogy:
+    tag: "MEDIAPED"
+    points: 5
+    match: ["Medienpädagogik", "Medienpädagoge", "Medienpädagogin", "Mediendidaktik", "media pedagogy"]
+
+# ---------------------------------------------------------------
+# 3. TITLE BONUS (added once per group)
+# ---------------------------------------------------------------
+title_bonus:
+  strong:
+    points: 25
+    match:
+      - "instructional designer"
+      - "learning designer"
+      - "digital learning specialist"
+      - "e-learning developer"
+      - "e-learning designer"
+      - "learning experience designer"
+      - "learning technologist"
+      - "educational technologist"
+      - "curriculum designer"
+      - "Medienpädagoge"
+      - "Medienpädagogin"
+      - "Mediendidaktiker"
+      - "educational game designer"
+      - "learning game designer"
+      - "serious games designer"
+      - "serious game developer"
+      - "game-based learning designer"
+  medium:
+    points: 15
+    match:
+      - "digital learning"
+      - "digitales lernen"
+      - "e-learning"
+      - "elearning"
+      - "learning and development"
+      - "L&D"
+      - "training specialist"
+      - "learning consultant"
+      - "course developer"
+      - "content developer"
+      - "game designer"
+      - "gamification"
+      - "research assistant"
+      - "wissenschaftliche Mitarbeit"
+      - "wissenschaftliche Mitarbeiterin"
+      - "wissenschaftlicher Mitarbeiter"
+  # TODO: add more titles here
+
+# ---------------------------------------------------------------
+# 4. POSTING LANGUAGE (auto-detected)
+# ---------------------------------------------------------------
+posting_language:
+  en: 25
+  de: 0
+  other: -10
+  machine_translated_page: "assume_german"   # or "treat_as_english"; pages labelled machine-translated
+
+# ---------------------------------------------------------------
+# 5. WORK MODE (precedence: remote > hybrid > on-site).
+#    Negated mentions such as 'remote work is not available' are ignored.
+# ---------------------------------------------------------------
+work_mode:
+  remote:
+    points: 30
+    match: ["remote", "fully remote", "100% remote", "remote-first", "work from anywhere",
+            "ortsunabhängig", "vollständig remote"]
+  hybrid:                           # also covers home-office-by-arrangement wording
+    points: 26
+    match: ["hybrid", "home office", "homeoffice", "work from home", "mobiles Arbeiten",
+            "mobile working", "teilweise remote", "partly remote", "partially remote",
+            "flexible location"]
+  onsite_only:
+    points: -8
+    match: ["on-site", "onsite", "vor Ort", "Präsenz", "in office"]
+
+# ---------------------------------------------------------------
+# 6. GERMAN REQUIREMENT
+#    Anything below native level is acceptable, so penalties are mild and
+#    grow with the level. Only native-level German is a near-dealbreaker.
+#    Only the single worst matching rule is applied (not summed).
+# ---------------------------------------------------------------
+german_requirement:
+  apply: "worst_match"
+  rules:
+    - label: "English posting, no German mentioned"
+      points: 0
+      when: "posting_is_english_and_no_german_terms"
+    - label: "German-language posting, no level stated (German implicitly needed)"
+      points: -12
+      when: "posting_is_german_and_no_level_stated"
+    - label: "German is a plus"
+      points: -2
+      match: ["German is a plus", "German a plus", "German is an advantage",
+              "German is nice to have", "Deutschkenntnisse von Vorteil", "Deutsch wünschenswert"]
+    - label: "A1"
+      points: -3
+      match: ["regex:German\\W{0,15}A1\\b", "regex:Deutsch\\W{0,15}A1\\b"]
+    - label: "A2"
+      points: -6
+      match: ["regex:German\\W{0,15}A2\\b", "regex:Deutsch\\W{0,15}A2\\b"]
+    - label: "B1"
+      points: -10
+      match: ["regex:German\\W{0,15}B1\\b", "regex:Deutsch\\W{0,15}B1\\b"]
+    - label: "B2"
+      points: -16
+      match: ["regex:German\\W{0,15}B2\\b", "regex:Deutsch\\W{0,15}B2\\b"]
+    - label: "very good German (about B2)"
+      points: -16
+      match: ["regex:very good (written and spoken |spoken and written )?German",
+              "sehr gute Deutschkenntnisse"]
+    - label: "C1"
+      points: -24
+      match: ["regex:German\\W{0,15}C1\\b", "regex:Deutsch\\W{0,15}C1\\b",
+              "fluent German", "verhandlungssicher", "regex:(?<!sehr )gute Deutschkenntnisse",
+              "regex:(excellent|perfect|proficient) (written and spoken |spoken and written )?German"]
+    - label: "German required, level unspecified"
+      points: -20
+      match: ["German required", "German language skills required",
+              "Deutschkenntnisse erforderlich", "Deutschkenntnisse vorausgesetzt"]
+    - label: "C2 / native"
+      points: -70
+      match: ["regex:German\\W{0,15}C2\\b", "native German", "German native speaker",
+              "Muttersprache Deutsch", "Deutsch als Muttersprache", "native-level German"]
+  hard_exclude_below: -70          # native-level German drops the posting
+
+# ---------------------------------------------------------------
+# 7. EMPLOYMENT TYPE (better status = more points)
+#    part-time only 8 | fixed-term 14 | permanent/full-time 20 | freelance 3 | intern 0
+# ---------------------------------------------------------------
+employment_type:
+  full_time_cues: ["full-time", "full time", "Vollzeit"]
+  permanent_cues: ["unbefristet", "permanent"]
+  fixed_term_cues: ["befristet", "fixed-term", "fixed term", "time-limited", "temporary",
+                    "project-based", "Elternzeitvertretung"]
+  part_time_cues: ["part-time", "part time", "Teilzeit"]
+  freelance_cues: ["freelance", "freiberuflich", "Honorar", "contractor"]
+  intern_cues: ["intern", "internship", "Praktikum", "trainee"]   # kept, not excluded
+  points:
+    permanent_full_time: 20
+    fixed_term_full_time: 14
+    part_time_only: 8
+    freelance: 3
+    intern_or_trainee: 0
+
+# ---------------------------------------------------------------
+# 8. DEGREE EDGE: counts only when the words appear near a degree phrase
+# ---------------------------------------------------------------
+degree_fit:
+  context_window_chars: 200
+  context_words: ["degree", "Studium", "studied", "Abschluss", "graduate", "Hochschul",
+                  "university", "bachelor", "master"]
+  relevant_fields:
+    points: 20
+    match: ["instructional design", "educational technology", "digital learning",
+            "media pedagogy", "media education", "Medienpädagogik", "educational science",
+            "educational sciences", "Education", "Bildungswissenschaft", "learning sciences",
+            "social science", "Sozialwissenschaft", "psychology", "pedagogy", "Pädagogik",
+            "human-computer interaction", "game design"]
+  degree_requested:                 # posting explicitly asks for a degree
+    points: 8
+    match: ["degree in", "a degree", "completed degree", "university degree",
+            "bachelor's degree", "master's degree", "abgeschlossenes Studium",
+            "Hochschulabschluss", "abgeschlossene Hochschulbildung"]
+  level:
+    master_ok:   {points: 5,   match: ["Master", "M.A.", "M.Sc.", "master's degree"]}
+    bachelor_ok: {points: 5,   match: ["Bachelor", "B.A.", "B.Sc."]}
+    phd_required: {points: -20, match: ["PhD required", "doctorate required", "Promotion erforderlich"]}
+
+# ---------------------------------------------------------------
+# 9. SENIORITY ('senior' words in titles; years-of-experience in the text)
+# ---------------------------------------------------------------
+seniority:
+  junior_friendly:
+    points: 10
+    match: ["junior", "entry level", "entry-level", "graduate", "Berufseinsteiger", "trainee"]
+  senior_title:
+    points: -15
+    match: ["senior", "lead", "head of", "director", "principal", "Leiter", "Leitung"]
+  senior_text:
+    points: -15
+    match: ["regex:(?<!\\d)([5-9]|\\d{2})\\s*\\+\\s*years", "regex:at least ([5-9]|\\d{2}) years",
+            "regex:(?<!\\d)([5-9]|\\d{2})\\s*\\+?\\s*Jahre", "mehrjährige Berufserfahrung"]
+
+# ---------------------------------------------------------------
+# 10. LOCATION: the job must be based in Germany (visa reasons).
+#     Remote roles count only if the employer or work location is in Germany.
+#     Relocation is fine, so there are no preferred-city points.
+# ---------------------------------------------------------------
+location:
+  required_country: "DE"
+  accept_if_any:
+    - "Germany"
+    - "Deutschland"
+    - "regex:\\b\\d{5}\\b"          # German postal code
+    - "regex:\\(remote\\W{0,3}Germany\\)"
+    - "Remote (Germany)"
+    - "remote within Germany"
+    - "deutschlandweit"
+  reject_if_any:
+    - "remote (EU only)"
+    - "remote (worldwide)"
+    - "must be located in the US"
+    - "UK only"
+    - "outside Germany"
+  unknown_location_policy: "keep_flag"   # keep, but flag "location unclear" for manual check
+  visa_sponsorship_bonus:
+    points: 10
+    match: ["visa sponsorship", "relocation support", "relocation assistance", "work permit",
+            "Blue Card", "Visasponsoring", "Umzugskostenzuschuss", "Relocation"]
+
+# ---------------------------------------------------------------
+# 11. DEAL-BREAKERS (posting is dropped)
+# ---------------------------------------------------------------
+exclude:
+  title_contains: ["sales", "account executive", "software engineer", "nurse", "Grundschule",
+                   "Werkstudent", "working student", "studentische Hilfskraft", "Studentenjob",
+                   "student assistant"]
+  # student-only roles: the friends have graduated, so enrolment-only postings never fit
+  text_contains: ["security clearance required", "EU citizenship required", "German citizenship required",
+                  "Werkstudent", "working student", "immatrikuliert", "eingeschriebene",
+                  "currently enrolled", "currently studying", "Du studierst", "Sie studieren",
+                  "you are studying", "enrolled student"]
+  drop_if_deadline_passed: true
+  max_posting_age_days: 60
+
+# ---------------------------------------------------------------
+# 12. TIERS AND ALERTS
+# ---------------------------------------------------------------
+tiers:
+  S: {min_score: 100, label: "Top: English or low German, remote/hybrid, Germany"}
+  A: {min_score: 75,  label: "Very good"}
+  B: {min_score: 50,  label: "Good"}
+  C: {min_score: 25,  label: "Possible"}
+  D: {min_score: 0,   label: "Low priority"}
+
+notifications:
+  digest:
+    time_local: "08:00"
+    timezone: "Europe/Berlin"
+    min_tier: "C"
+    max_items: 25
+  instant_alert:
+    enabled: true
+    min_tier: "S"
+  channels: ["telegram"]
+  include_match_reasons: true       # e.g. "+25 English, +30 remote, +15 GAMES, -6 German A2"
+  recipients:                       # chat IDs come from environment variables / GitHub secrets
+    - {name: "me",           chat_id_env: "TELEGRAM_CHAT_ID",       tags: []}          # [] = everything
+    - {name: "friend_games", chat_id_env: "TELEGRAM_CHAT_ID_GAMES", tags: ["GAMES"]}
+    - {name: "friend_general", chat_id_env: "TELEGRAM_CHAT_ID_GENERAL", tags: ["ELEARNING", "MEDIAPED"]}
+
+# ---------------------------------------------------------------
+# 13. LIMITS (free-tier protection)
+# ---------------------------------------------------------------
+limits:
+  max_search_queries_per_day: 25
+  max_llm_calls_per_day: 150
+  max_requests_per_domain_per_minute: 6
+  max_links_per_page: 15
+  respect_robots_txt: true
+  user_agent: "JobScreenerBot/0.2 (contact: your-email@example.com)"
+
+sources:
+  ats_boards:                       # slug = last part of the careers URL
+    greenhouse: []                  # e.g. "examplecompany" -> boards-api.greenhouse.io/v1/boards/examplecompany/jobs
+    lever: []                       # e.g. "examplecompany" -> api.lever.co/v0/postings/examplecompany
+    personio: []                    # e.g. "examplecompany" -> examplecompany.jobs.personio.de/xml
+  extra_career_urls: []             # company career pages without an ATS feed (JSON-LD, then LLM fallback)
+
+llm:                                # optional: only used for pages without JSON-LD
+  provider: "gemini"
+  model: ""                         # put a free-tier model name from Google AI Studio here
+  api_key_env: "GEMINI_API_KEY"
+
+# ---------------------------------------------------------------
+# FLAGS (no points, shown in alerts so you can check manually)
+# ---------------------------------------------------------------
+flags:
+  work_authorization: ["legally authorized to work in Germany", "right to work in Germany",
+                       "Arbeitserlaubnis", "work permit required", "valid work permit"]
+  security_clearance: ["security clearance", "Sicherheitsüberprüfung", "Sicherheitsüberprüfung"]
+  enrolled_students: ["Studierende", "students only", "nur für Studierende"]
