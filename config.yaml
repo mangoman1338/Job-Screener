@@ -342,7 +342,7 @@ sources:
 
 llm:                                # optional: only used for pages without JSON-LD
   provider: "gemini"
-  model: ""                         # put a free-tier model name from Google AI Studio here
+  model:  "gemini-3.5-flash-lite"                         # put a free-tier model name from Google AI Studio here
   api_key_env: "GEMINI_API_KEY"
 
 # ---------------------------------------------------------------
